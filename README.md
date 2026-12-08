@@ -31,9 +31,8 @@ MyDrive/functional_protein_annotations/
    **Save settings**. This writes `data/settings.json` and the list of unique `WP_` IDs
    `data/<prefix>_wp_ids.txt`.
 3. Run the remaining notebooks in order (see [Run order](#run-order)). They read the saved settings.
-   To analyse a different file, tick `change_settings` in the *Settings* cell of any notebook, run it,
-   and save the new choice. However, to analyse new data, the easiest way is to just execute the notebooks
-   in order. All output files start with the input file name, so results of different input files do not
+   The settings can only be changed in `01_the_seed`: to analyse a different file, select it there and
+   run the notebooks again in order. All output files start with the input file name, so results of different input files do not
    overwrite each other. If you want to analyse new data, use a new input file with a different name.
 
 ## Local installation
@@ -73,10 +72,10 @@ All values are set with forms / dropdowns in the notebooks and stored in `data/s
 
 | Setting | Set in | Example value | Meaning |
 |---|---|---|---|
-| input file, sheet, ID column | `01_the_seed` (or `change_settings` in any notebook) | `my_proteins.xlsx`, `Tabelle1`, `Majority protein IDs` | Your protein list; the first `WP_` ID in each cell of the ID column is extracted into a `wp_id` column, which is used to join all annotations |
+| input file, sheet, ID column | `01_the_seed` | `my_proteins.xlsx`, `Tabelle1`, `Majority protein IDs` | Your protein list; the first `WP_` ID in each cell of the ID column is extracted into a `wp_id` column, which is used to join all annotations |
 | output prefix | derived from the input file name, cannot be set | `my_proteins` | Prefix of all output files in `data/` |
 | `search_terms` | `01_the_seed` | `Staphylococcus aureus Newman` | Words that must all appear in the BV-BRC genome name |
-| `genome_id` | `01_the_seed` (override in `04_KEGG`) | `426430.67` | BV-BRC genome to use. Pick one from the printed `refseq_counts` table with many RefSeq features (`n_refseq_features`) |
+| `genome_id` | `01_the_seed` | `426430.67` | BV-BRC genome to use. Pick one from the printed `refseq_counts` table with many RefSeq features (`n_refseq_features`) |
 | `entrez_email` | `02_download_NCBI` | `name@institute.de` | Your e-mail address, required by NCBI E-utilities (saved after the first run) |
 
 Reference files (CDD, TIGRFAM roles, COG definitions) are downloaded once to `data/` and reused.
