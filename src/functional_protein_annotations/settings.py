@@ -32,7 +32,7 @@ def load_settings(paths: Paths) -> Settings:
     if not paths.settings_file.exists():
         raise FileNotFoundError(
             f"No settings found at {paths.settings_file}. "
-            "Select the input file and ID column first (run the selection cell and click 'Save settings')."
+            "Select the input file and ID column in 01_the_seed first (run the selection cell and click 'Save settings')."
         )
     data = json.loads(paths.settings_file.read_text())
     known = {f.name for f in fields(Settings)}
