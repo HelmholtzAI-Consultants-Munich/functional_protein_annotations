@@ -1,4 +1,4 @@
-"""Analysis settings shared between the notebooks, stored as JSON in the data folder."""
+"""Analysis settings, stored as JSON in the data folder so they are kept between sessions."""
 
 import json
 from dataclasses import asdict, dataclass, fields, replace
@@ -11,8 +11,8 @@ class Settings:
     input_file: str  # file name inside the input folder
     id_column: str  # column with the RefSeq WP_ protein IDs
     sheet: str | None = None  # Excel sheet; None for CSV/TSV
-    genome_id: str | None = None  # BV-BRC genome, set in 01_the_seed
-    entrez_email: str | None = None  # e-mail for NCBI E-utilities, set in 02_download_NCBI
+    genome_id: str | None = None  # BV-BRC genome, set in section 'The Seed'
+    entrez_email: str | None = None  # e-mail for NCBI E-utilities, set in section 'Settings'
 
     @property
     def output_prefix(self) -> str:
@@ -32,7 +32,7 @@ def load_settings(paths: Paths) -> Settings:
     if not paths.settings_file.exists():
         raise FileNotFoundError(
             f"No settings found at {paths.settings_file}. "
-            "Select the input file and ID column in 01_the_seed first (run the selection cell and click 'Save settings')."
+            "Select the input file and ID column first (run the selection cell and click 'Save settings')."
         )
     data = json.loads(paths.settings_file.read_text())
     known = {f.name for f in fields(Settings)}

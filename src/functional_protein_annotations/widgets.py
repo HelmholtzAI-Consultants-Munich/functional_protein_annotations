@@ -113,7 +113,7 @@ def select_input(paths: Paths) -> None:
                 id_column=column_dd.value,
                 sheet=sheet_dd.value if not sheet_dd.disabled else None,
             )
-            if previous is not None:  # keep values set in other notebooks
+            if previous is not None:  # keep genome and e-mail if already set
                 settings = replace(
                     settings, genome_id=previous.genome_id, entrez_email=previous.entrez_email
                 )
