@@ -14,3 +14,6 @@ data/
 
 # User input files
 input/
+
+# Final results
+output/
