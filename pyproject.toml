@@ -1,6 +1,6 @@
 [project]
 name = "functional-protein-annotations"
-version = "0.1.0"
+version = "0.2.0"
 description = "Annotate bacterial RefSeq WP_ proteins with The Seed, TIGRFAM, KEGG, COG and GO categories"
 readme = "README.md"
 requires-python = ">=3.11"
