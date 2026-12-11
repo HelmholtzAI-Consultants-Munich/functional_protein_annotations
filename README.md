@@ -58,9 +58,12 @@ created automatically.
 4. **KEGG** – KEGG pathways of the genome, mapped with the same BV-BRC ↔ `WP_` ID mapping
 5. **Download NCBI protein records** – TIGRFAM, COG and GO hits for the `WP_` IDs of the input data
 6. **TIGRFAM**, **COG**, **GO** – add roles, categories and terms to the hits
-7. **Combine all data** – add all annotations to the input data and save it to `output/`
+7. **Combine all data** – add all annotations to the input data and save it to `output/` (both as long and wide format)
 
 Each section also writes its table to `data/<prefix>_results_<database>_clean.tsv` for inspection.
+All annotations are also converted to a wide format with one row per `WP_` ID (columns `<column>_1`,
+`<column>_2`, … for proteins with several annotations, `data/<prefix>_results_<database>_clean_wide.tsv`). The output file exists both in a long and wide
+(`_wide`).
 
 ## Settings
 
